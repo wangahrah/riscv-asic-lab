@@ -1,0 +1,12 @@
+{
+  "PDK": "ihp-sg13g2",
+  "STD_CELL_LIBRARY": "sg13g2_stdcell",
+  "DESIGN_NAME": "picorv32_top",
+  "VERILOG_FILES": [
+    "dir::../../../rtl/picorv32.v",
+    "dir::../../../rtl/picorv32_top.v"
+  ],
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 25,
+  "DESIGN_IS_CORE": true
+}

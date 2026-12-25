@@ -33,7 +33,9 @@ asic-sky130: ## rv-4: LibreLane run, sky130hd, block-level PicoRV32 demo
 	else $(NIX_DEV) --command librelane --pdk-root ./.ciel asic/sky130hd/picorv32/config.json; fi
 
 asic-ihp: ## rv-5: LibreLane run, IHP SG13G2 port of the same RTL
-	@echo "rv-5: IHP SG13G2 config not yet created."
+	@if command -v librelane >/dev/null 2>&1; then \
+		librelane --pdk-root ./.ciel asic/ihp-sg13g2/picorv32/config.json; \
+	else $(NIX_DEV) --command librelane --pdk-root ./.ciel asic/ihp-sg13g2/picorv32/config.json; fi
 
 clean:
 	@echo "clean: nothing generated yet."
