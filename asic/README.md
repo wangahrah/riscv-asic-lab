@@ -19,3 +19,15 @@ experience, not signoff numbers.
 
 Details: `sky130hd/picorv32/README.md`, `ihp-sg13g2/picorv32/README.md`
 (the IHP one includes a LibreLane 3.1.1 ciel/multi-PDK workaround).
+
+## Ibex via ORFS tutorial (rv-5, throwaway)
+
+The canonical ORFS tutorial design (Ibex RV32IMC, sky130hd) was run once
+through OpenROAD-flow-scripts in its official container
+(`openroad/orfs` digest `4910de46…`, ORFS @ `ab3f839`, serial make —
+parallel make races on the results-dir SDC copy). Result: flow completed,
+`6_final.gds` produced; design area 160,737 µm² at 63% utilization.
+Note the current default constraint is aggressive: 8.0 ns clock, and the
+finish report shows WNS −0.23 ns / TNS −44.18 (Fmax ≈ 121 MHz) — the
+tutorial flow's own near-miss, recorded as-is, not a signoff claim.
+Run artifacts discarded (container + `/tmp`); this note is the record.
