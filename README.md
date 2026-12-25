@@ -55,5 +55,12 @@ One RTL, three backends:
 
 ## Status
 
-Scaffold only. No RTL, no flow runs yet — `make` targets print what they
-will do and which `rv-N` task owns them.
+Scaffold + toolchain spike in progress (`rv-1`): `flake.nix` pins LibreLane
+3.1.1's devShell plus nextpnr/iverilog/surfer/RISC-V GCC extras. Entering it
+needs the FOSSi binary cache trusted — see the `nixConfig` block in
+`flake.nix` (on bekah that means one sudo append to `/etc/nix/nix.conf`;
+the Makefile's `--accept-flake-config` covers flake-side config).
+`make versions` prints the pinned tool versions.
+
+`rv-2` is fully scoped: upstream PicoRV32 (`ef203c2`, ISC) Verilator
+testbench verified on bekah's Verilator 5.032. No RTL vendored yet.

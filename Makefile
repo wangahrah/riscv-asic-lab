@@ -2,13 +2,22 @@
 # Every target here is owned by a roost task (rv-N); until that task lands,
 # the target prints its intent instead of pretending to work.
 
-.PHONY: help versions sim fpga asic-sky130 asic-ihp clean
+.PHONY: help versions devshell sim fpga asic-sky130 asic-ihp clean
+
+# nix develop enters the pinned flake shell (rv-1). --accept-flake-config
+# trusts the FOSSi binary cache declared in flake.nix; without it Nix would
+# try to build OpenROAD & friends from source.
+NIX_DEV = nix develop --accept-flake-config
 
 help:
 	@grep -E '^[a-zA-Z0-9_-]+:' Makefile | sed 's/:.*//' | tr '\n' ' '; echo
 
-versions: ## rv-1: print pinned toolchain versions (env not yet spiked)
-	@echo "rv-1: toolchain env not yet created — see README roadmap."
+versions: ## rv-1: print pinned toolchain versions (enters the flake shell if needed)
+	@if command -v librelane >/dev/null 2>&1; then bash scripts/versions.sh; \
+	else $(NIX_DEV) --command make versions; fi
+
+devshell: ## rv-1: interactive shell with the pinned toolchain
+	$(NIX_DEV)
 
 sim: ## rv-2: Verilator sim of the PicoRV32 demo SoC
 	@echo "rv-2: PicoRV32 Verilator harness not yet created."
