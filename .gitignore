@@ -1,0 +1,19 @@
+# Flow run directories and generated artifacts — commit summaries, not runs.
+runs/
+results/*/runs/
+*.gds
+*.gds.gz
+*.lef
+*.def
+*.spef
+*.sdf
+*.vcd
+*.fst
+*.log
+
+# Tool-local state
+.direnv/
+result
+result-*
+*.egg-info/
+__pycache__/
