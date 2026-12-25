@@ -1,5 +1,6 @@
 # Flow run directories and generated artifacts — commit summaries, not runs.
-.ciel/          # project-local PDK_ROOT (ciel downloads; cacheable, not source)
+# project-local PDK_ROOT (ciel downloads; cacheable, not source)
+.ciel/
 runs/
 results/*/runs/
 *.gds
