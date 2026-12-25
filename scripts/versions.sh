@@ -23,4 +23,4 @@ show "nextpnr-ecp5"     nextpnr-ecp5 --version
 show "nextpnr-ice40"    nextpnr-ice40 --version
 show "iverilog"         iverilog -V
 show "surfer"           surfer --version
-show "riscv64-none-elf-gcc" riscv64-none-elf-gcc --version
+show "riscv32-none-elf-gcc" riscv32-none-elf-gcc --version

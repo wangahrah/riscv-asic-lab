@@ -32,7 +32,9 @@
       riscvFor =
         pkgs:
         let
-          cross = pkgs.pkgsCross.riscv64-embedded;
+          # riscv32 (not 64): the rv64-none-elf GCC ships no RV32 multilibs,
+          # so -march=rv32imc firmware fails to link (ELF64 libgcc picked).
+          cross = pkgs.pkgsCross.riscv32-embedded;
         in
         [
           cross.buildPackages.gcc

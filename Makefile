@@ -19,8 +19,9 @@ versions: ## rv-1: print pinned toolchain versions (enters the flake shell if ne
 devshell: ## rv-1: interactive shell with the pinned toolchain
 	$(NIX_DEV)
 
-sim: ## rv-2: Verilator sim of the PicoRV32 demo SoC
-	@echo "rv-2: PicoRV32 Verilator harness not yet created."
+sim: ## rv-2: Verilator sim of the PicoRV32 demo SoC (firmware -> ALL TESTS PASSED)
+	@if command -v riscv32-none-elf-gcc >/dev/null 2>&1; then $(MAKE) -C sim run; \
+	else $(NIX_DEV) --command make -C sim run; fi
 
 fpga: ## rv-3: FPGA build (target decision pending: nextpnr vs Vivado/AXKU3)
 	@echo "rv-3: FPGA target not yet chosen."
