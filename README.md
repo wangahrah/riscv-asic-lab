@@ -55,12 +55,17 @@ One RTL, three backends:
 
 ## Status
 
-Scaffold + toolchain spike in progress (`rv-1`): `flake.nix` pins LibreLane
-3.1.1's devShell plus nextpnr/iverilog/surfer/RISC-V GCC extras. Entering it
-needs the FOSSi binary cache trusted — see the `nixConfig` block in
-`flake.nix` (on bekah that means one sudo append to `/etc/nix/nix.conf`;
-the Makefile's `--accept-flake-config` covers flake-side config).
-`make versions` prints the pinned tool versions.
+Toolchain spike (`rv-1`) complete: `flake.nix` pins LibreLane 3.1.1's
+devShell plus nextpnr/iverilog/surfer/RISC-V GCC extras; `make versions`
+prints all 14 tools, and `librelane --smoke-test` passes (full Classic flow,
+sky130). Enter with `nix develop --accept-flake-config` (or `make devshell`).
 
-`rv-2` is fully scoped: upstream PicoRV32 (`ef203c2`, ISC) Verilator
-testbench verified on bekah's Verilator 5.032. No RTL vendored yet.
+Cache trust: the FOSSi binary cache (declared in `flake.nix` `nixConfig`)
+is what stops Nix compiling OpenROAD & friends from source. For untrusted
+users that alone is ignored — the substituter+key must also be in system
+config (`extra-substituters` / `extra-trusted-public-keys`). On Determinate
+Nix that means `/etc/nix/nix.custom.conf` — `/etc/nix/nix.conf` is
+regenerated on daemon restart and wipes direct edits.
+
+`rv-2` next: upstream PicoRV32 (`ef203c2`, ISC) vendored under `rtl/`,
+firmware run in Verilator under `sim/`.
