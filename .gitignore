@@ -25,6 +25,11 @@ sim/firmware/*.hex
 sim/firmware/*.map
 sim/tests/*.o
 
+# FPGA build artifacts
+fpga/tb_soc_verilator
+fpga/obj_soc/
+fpga/build-ecp5/
+
 # Tool-local state
 .direnv/
 result
