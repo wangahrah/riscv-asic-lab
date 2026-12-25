@@ -21,11 +21,29 @@ make -C fpga sim # Verilator-check the SoC RTL with rv-2 firmware first
   **Fmax 62.46 MHz** post-route (constraint was 25 MHz).
   Bitstream config: `build-ecp5/soc.config` (gitignored build dir).
 
-## Board decision: deferred (rv-7)
+## Board decision: ECP5 (rv-7)
 
-No ECP5/iCE40 hardware is on hand, and the AXKU3 (Kintex UltraScale+)
-is Vivado-only for open flows. The .config above is therefore a build
-proof without pin constraints (no LPF): running on real hardware needs
-a board pick (ULX3S/OrangeCrab/iCEBreaker class), an LPF, and a UART
-instead of the dbg_char/LED stub. The same RTL also targets the AXKU3
-under Vivado unchanged if that path is preferred for profiling.
+**Decided 2026-12-25: ECP5 (ULX3S-45F class), not AXKU3/Vivado** — no
+AXKU3 at hand here (would need a new card anyway), it lives in
+jarvis's PCIe slot with power-cycle friction, the Vivado license
+expires 2027-07-16, and the open flow keeps the whole stack
+reproducible. ULX3S-45F specifics used below: 25 MHz clock, FT2232
+USB-UART, active-low reset button.
+
+Board-ready prep done (no board required):
+
+- `rtl/ecp5_top.v` — SoC + UART console top (`RV32_CORE` define swaps
+  PicoRV32 ↔ rv32_core), `rtl/uart_tx.v` — 8N1 TX with 4096-deep FIFO
+  (firmware print bursts overflow shallower FIFOs; verified lossless).
+- Sim-verified: `fpga/tb_ecp5_uart.v` decodes the TX waveform in
+  Icarus — full rv-2 firmware output including `checksum: 1772A48F OK`
+  and cycle counters, zero framing errors (TB runs at 20× baud for
+  sim speed; hardware default 115200).
+- Both cores built through Yosys+nextpnr (no LPF): Pico top 4,691
+  COMB @ 48.6 MHz, rv32 top 4,280 COMB @ 74.6 MHz (`make -C fpga
+  ecp5-top ecp5-top-rv32`).
+
+Remaining for `rv-7` once the board arrives: buy ULX3S-45F, write the
+LPF from the schematic (clk/reset/uart_tx/led pins), `ecppack` to
+.bit, flash with fujprog, read the console. Pin names are deliberately
+not guessed in-tree.

@@ -17,7 +17,7 @@ NEXTPNR_ECP5 = nextpnr-ecp5
 
 RTL = ../rtl/picorv32.v ../rtl/picorv32_top.v ../rtl/picorv32_soc.v
 
-.PHONY: sim ecp5 clean sim-rv32 compare ecp5-rv32
+.PHONY: sim ecp5 clean sim-rv32 compare ecp5-rv32 ecp5-top ecp5-top-rv32
 
 sim: tb_soc_verilator ../sim/firmware/firmware.hex
 	./tb_soc_verilator +firmware=../sim/firmware/firmware.hex
@@ -114,5 +114,41 @@ build-ecp5-rv32/firmware.hex: $(CUSTOM_DIR)/firmware16.hex
 	mkdir -p build-ecp5-rv32
 	cp $< $@
 
+# --- rv-7: board top (SoC + UART console), ECP5, no LPF yet -------------
+# Pin constraints come from the ULX3S schematic once the board is in hand;
+# these builds prove synth/PNR of the complete top (auto-placed IO).
+
+ecp5-top: build-ecp5-top/soc.config
+	@echo "ecp5-top done: build-ecp5-top/soc.config (picorv32, UART, no LPF)"
+
+build-ecp5-top/soc.json: build-ecp5-top/firmware.hex ../rtl/ecp5_top.v ../rtl/uart_tx.v ../rtl/picorv32_soc.v ../rtl/picorv32_top.v ../rtl/picorv32.v
+	cd build-ecp5-top && $(YOSYS) -q -p \
+		"read_verilog ../../rtl/ecp5_top.v ../../rtl/uart_tx.v ../../rtl/picorv32_soc.v ../../rtl/picorv32_top.v ../../rtl/picorv32.v; \
+		 chparam -set MEM_WORDS 16384 picorv32_soc; \
+		 synth_ecp5 -top ecp5_top -json soc.json"
+
+build-ecp5-top/soc.config: build-ecp5-top/soc.json
+	$(NEXTPNR_ECP5) --45k --package CABGA381 --json $< --textcfg $@ --freq 25
+
+build-ecp5-top/firmware.hex: ../sim/firmware/firmware.bin
+	mkdir -p build-ecp5-top
+	python3 ../sim/firmware/makehex.py $< 16384 > $@
+
+ecp5-top-rv32: build-ecp5-top-rv32/soc.config
+	@echo "ecp5-top-rv32 done: build-ecp5-top-rv32/soc.config (rv32_core, UART, no LPF)"
+
+build-ecp5-top-rv32/soc.json: build-ecp5-top-rv32/firmware.hex ../rtl/ecp5_top.v ../rtl/uart_tx.v ../rtl/rv32_soc.v ../rtl/rv32_top.v ../rtl/rv32_core.v
+	cd build-ecp5-top-rv32 && $(YOSYS) -q -p \
+		"read_verilog -D RV32_CORE ../../rtl/ecp5_top.v ../../rtl/uart_tx.v ../../rtl/rv32_soc.v ../../rtl/rv32_top.v ../../rtl/rv32_core.v; \
+		 chparam -set MEM_WORDS 16384 rv32_soc; \
+		 synth_ecp5 -top ecp5_top -json soc.json"
+
+build-ecp5-top-rv32/soc.config: build-ecp5-top-rv32/soc.json
+	$(NEXTPNR_ECP5) --45k --package CABGA381 --json $< --textcfg $@ --freq 25
+
+build-ecp5-top-rv32/firmware.hex: $(CUSTOM_DIR)/firmware16.hex
+	mkdir -p build-ecp5-top-rv32
+	cp $< $@
+
 clean:
-	rm -rf tb_soc_verilator obj_soc build-ecp5 tb_rv32_verilator obj_rv32 build-custom build-ecp5-rv32
+	rm -rf tb_soc_verilator obj_soc build-ecp5 tb_rv32_verilator obj_rv32 build-custom build-ecp5-rv32 build-ecp5-top build-ecp5-top-rv32

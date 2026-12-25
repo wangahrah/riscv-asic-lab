@@ -32,6 +32,8 @@ fpga/tb_rv32_verilator
 fpga/obj_rv32/
 fpga/build-ecp5/
 fpga/build-ecp5-rv32/
+fpga/build-ecp5-top/
+fpga/build-ecp5-top-rv32/
 fpga/build-custom/
 
 # Tool-local state
