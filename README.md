@@ -67,5 +67,10 @@ config (`extra-substituters` / `extra-trusted-public-keys`). On Determinate
 Nix that means `/etc/nix/nix.custom.conf` — `/etc/nix/nix.conf` is
 regenerated on daemon restart and wipes direct edits.
 
-`rv-2` next: upstream PicoRV32 (`ef203c2`, ISC) vendored under `rtl/`,
-firmware run in Verilator under `sim/`.
+Also complete: `rv-2` (PicoRV32 firmware in Verilator, CPI 4.64),
+`rv-3` (demo SoC: sim-verified + generic ECP5 build, 62.5 MHz),
+`rv-4` (sky130 GDS, DRC/LVS clean), `rv-5` (IHP SG13G2 port + Ibex
+ORFS tutorial run), and `rv-6` (custom `rv32_core`: 934,405 cycles
+vs PicoRV32's 1,134,704 on identical firmware/SoC; ECP5 77.7 MHz;
+sky130 GDS closed at 32 ns — see `docs/custom-core.md`).
+Remaining: `rv-7` (run the demo SoC on a real ECP5/iCE40 board).

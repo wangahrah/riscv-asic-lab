@@ -1,0 +1,12 @@
+{
+  "PDK": "sky130A",
+  "STD_CELL_LIBRARY": "sky130_fd_sc_hd",
+  "DESIGN_NAME": "rv32_top",
+  "VERILOG_FILES": [
+    "dir::../../../rtl/rv32_core.v",
+    "dir::../../../rtl/rv32_top.v"
+  ],
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 32,
+  "DESIGN_IS_CORE": true
+}

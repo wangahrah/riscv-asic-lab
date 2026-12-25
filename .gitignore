@@ -28,7 +28,11 @@ sim/tests/*.o
 # FPGA build artifacts
 fpga/tb_soc_verilator
 fpga/obj_soc/
+fpga/tb_rv32_verilator
+fpga/obj_rv32/
 fpga/build-ecp5/
+fpga/build-ecp5-rv32/
+fpga/build-custom/
 
 # Tool-local state
 .direnv/

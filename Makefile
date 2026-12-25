@@ -2,7 +2,7 @@
 # Every target here is owned by a roost task (rv-N); until that task lands,
 # the target prints its intent instead of pretending to work.
 
-.PHONY: help versions devshell sim fpga asic-sky130 asic-ihp clean
+.PHONY: help versions devshell sim fpga asic-sky130 asic-ihp asic-rv32 clean
 
 # nix develop enters the pinned flake shell (rv-1). --accept-flake-config
 # trusts the FOSSi binary cache declared in flake.nix; without it Nix would
@@ -36,6 +36,11 @@ asic-ihp: ## rv-5: LibreLane run, IHP SG13G2 port of the same RTL
 	@if command -v librelane >/dev/null 2>&1; then \
 		librelane --pdk-root ./.ciel asic/ihp-sg13g2/picorv32/config.json; \
 	else $(NIX_DEV) --command librelane --pdk-root ./.ciel asic/ihp-sg13g2/picorv32/config.json; fi
+
+asic-rv32: ## rv-6: LibreLane run, sky130hd, custom rv32_core
+	@if command -v librelane >/dev/null 2>&1; then \
+		librelane --pdk-root ./.ciel asic/sky130hd/rv32/config.json; \
+	else $(NIX_DEV) --command librelane --pdk-root ./.ciel asic/sky130hd/rv32/config.json; fi
 
 clean:
 	@echo "clean: nothing generated yet."
