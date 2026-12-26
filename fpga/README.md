@@ -23,12 +23,12 @@ make -C fpga sim # Verilator-check the SoC RTL with rv-2 firmware first
 
 ## Board decision: ECP5 (rv-7)
 
-**Decided 2026-12-25: ECP5 (ULX3S-45F class), not AXKU3/Vivado** — no
+**Decided 2026-12-25: ECP5 (ULX3S-85F), not AXKU3/Vivado** — no
 AXKU3 at hand here (would need a new card anyway), it lives in
 jarvis's PCIe slot with power-cycle friction, the Vivado license
 expires 2027-07-16, and the open flow keeps the whole stack
-reproducible. ULX3S-45F specifics used below: 25 MHz clock, FT2232
-USB-UART, active-low reset button.
+reproducible. ULX3S specifics used below: 25 MHz clock, FT231XS
+USB-UART, active-low reset button (FIRE1).
 
 Board-ready prep done (no board required):
 
@@ -43,7 +43,15 @@ Board-ready prep done (no board required):
   COMB @ 48.6 MHz, rv32 top 4,280 COMB @ 74.6 MHz (`make -C fpga
   ecp5-top ecp5-top-rv32`).
 
-Remaining for `rv-7` once the board arrives: buy ULX3S-45F, write the
-LPF from the schematic (clk/reset/uart_tx/led pins), `ecppack` to
-.bit, flash with fujprog, read the console. Pin names are deliberately
-not guessed in-tree.
+Chosen variant: **ULX3S-85F** (ordered 2026-12-25 via Crowd Supply).
+`fpga/ulx3s-85f.lpf` is written from the official emard/ulx3s
+constraints (clk G2, FTDI RXD L4, led[7:0] H3/E1/E2/D1/D2/C1/C2/B2,
+FIRE1 R1 as active-low reset — btn[0] is the *power* button and is
+deliberately unused; `done` is left unlocated). Both tops PNR clean
+against this LPF on `--85k CABGA381` (Pico 4,691 COMB @56.0 MHz,
+rv32 4,280 @73.4 MHz). `fujprog` is in the flake shell for flashing.
+
+Remaining for `rv-7` once the board lands: provision `ecppack`
+(.config→.bit; not in nixpkgs — OSS CAD Suite tarball or a prjtrellis
+source build are the candidates), flash via fujprog, verify pins
+against the physical board, read the console.

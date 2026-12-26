@@ -20,6 +20,7 @@ show "magic"            bash -c 'timeout 5 magic -dnull -noconsole </dev/null'
 show "netgen"           bash -c 'timeout 5 netgen -noconsole </dev/null'
 show "ciel (PDK fetch)" ciel --version
 show "nextpnr-ecp5"     nextpnr-ecp5 --version
+show "fujprog"          fujprog --version
 show "nextpnr-ice40"    nextpnr-ice40 --version
 show "iverilog"         iverilog -V
 show "surfer"           surfer --version

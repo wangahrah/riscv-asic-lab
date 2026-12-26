@@ -51,6 +51,7 @@
             pkgs.nextpnr
             pkgs.iverilog
             pkgs.surfer
+            pkgs.fujprog # ULX3S programmer (rv-7 flashing; ecppack still TBD)
           ] ++ riscvFor pkgs;
         in
         {

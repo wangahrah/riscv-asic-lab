@@ -23,7 +23,7 @@ sim: ## rv-2: Verilator sim of the PicoRV32 demo SoC (firmware -> ALL TESTS PASS
 	@if command -v riscv32-none-elf-gcc >/dev/null 2>&1; then $(MAKE) -C sim run; \
 	else $(NIX_DEV) --command make -C sim run; fi
 
-fpga: ## rv-3: ECP5 build of the demo SoC (generic 45F; board decision pending)
+fpga: ## rv-3: ECP5 build of the demo SoC (generic 45F; board tops: fpga/Makefile ecp5-top*)
 	@if command -v nextpnr-ecp5 >/dev/null 2>&1; then $(MAKE) -C fpga ecp5; \
 	else $(NIX_DEV) --command make -C fpga ecp5; fi
 

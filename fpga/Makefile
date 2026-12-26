@@ -119,7 +119,7 @@ build-ecp5-rv32/firmware.hex: $(CUSTOM_DIR)/firmware16.hex
 # these builds prove synth/PNR of the complete top (auto-placed IO).
 
 ecp5-top: build-ecp5-top/soc.config
-	@echo "ecp5-top done: build-ecp5-top/soc.config (picorv32, UART, no LPF)"
+	@echo "ecp5-top done: build-ecp5-top/soc.config (picorv32, UART, ULX3S-85F LPF)"
 
 build-ecp5-top/soc.json: build-ecp5-top/firmware.hex ../rtl/ecp5_top.v ../rtl/uart_tx.v ../rtl/picorv32_soc.v ../rtl/picorv32_top.v ../rtl/picorv32.v
 	cd build-ecp5-top && $(YOSYS) -q -p \
@@ -127,15 +127,15 @@ build-ecp5-top/soc.json: build-ecp5-top/firmware.hex ../rtl/ecp5_top.v ../rtl/ua
 		 chparam -set MEM_WORDS 16384 picorv32_soc; \
 		 synth_ecp5 -top ecp5_top -json soc.json"
 
-build-ecp5-top/soc.config: build-ecp5-top/soc.json
-	$(NEXTPNR_ECP5) --45k --package CABGA381 --json $< --textcfg $@ --freq 25
+build-ecp5-top/soc.config: build-ecp5-top/soc.json ulx3s-85f.lpf
+	$(NEXTPNR_ECP5) --85k --package CABGA381 --json $< --textcfg $@ --freq 25 --lpf ulx3s-85f.lpf --lpf-allow-unconstrained
 
 build-ecp5-top/firmware.hex: ../sim/firmware/firmware.bin
 	mkdir -p build-ecp5-top
 	python3 ../sim/firmware/makehex.py $< 16384 > $@
 
 ecp5-top-rv32: build-ecp5-top-rv32/soc.config
-	@echo "ecp5-top-rv32 done: build-ecp5-top-rv32/soc.config (rv32_core, UART, no LPF)"
+	@echo "ecp5-top-rv32 done: build-ecp5-top-rv32/soc.config (rv32_core, UART, ULX3S-85F LPF)"
 
 build-ecp5-top-rv32/soc.json: build-ecp5-top-rv32/firmware.hex ../rtl/ecp5_top.v ../rtl/uart_tx.v ../rtl/rv32_soc.v ../rtl/rv32_top.v ../rtl/rv32_core.v
 	cd build-ecp5-top-rv32 && $(YOSYS) -q -p \
@@ -143,8 +143,8 @@ build-ecp5-top-rv32/soc.json: build-ecp5-top-rv32/firmware.hex ../rtl/ecp5_top.v
 		 chparam -set MEM_WORDS 16384 rv32_soc; \
 		 synth_ecp5 -top ecp5_top -json soc.json"
 
-build-ecp5-top-rv32/soc.config: build-ecp5-top-rv32/soc.json
-	$(NEXTPNR_ECP5) --45k --package CABGA381 --json $< --textcfg $@ --freq 25
+build-ecp5-top-rv32/soc.config: build-ecp5-top-rv32/soc.json ulx3s-85f.lpf
+	$(NEXTPNR_ECP5) --85k --package CABGA381 --json $< --textcfg $@ --freq 25 --lpf ulx3s-85f.lpf --lpf-allow-unconstrained
 
 build-ecp5-top-rv32/firmware.hex: $(CUSTOM_DIR)/firmware16.hex
 	mkdir -p build-ecp5-top-rv32
